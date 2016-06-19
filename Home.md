@@ -3,7 +3,11 @@
 CCF can be installed on Ubuntu or RedHat/CentOS platforms either as standalone or within a docker container.
 
 ## Install standalone under CentOS 7
-Assuming a clean minimal web install of CentOS 7.
+Assuming a clean minimal web install of CentOS 7, ensure the following list of packages are installed:
+````
+wget build-essential libpq-dev python-dev git python-setuptools vim flex bison cmake python-matplotlib python-openbabel python-pip nginx libjpeg8 libjpeg62-dev unzip postgresql postgresql-devel postgresql-server postgresql-libs numpy python-devel sqlite sqlite-devel boost boost-devel scipy freetype freetype-devel openbabel python-psycopg2 gcc gcc-c++ python-pillow
+````
+
 * As root initially:
 ```
 adduser -c "CCF admin" ccfadmin
