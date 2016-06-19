@@ -8,6 +8,12 @@ Assuming a clean minimal web install of CentOS 7, ensure the following list of p
 wget build-essential libpq-dev python-dev git python-setuptools vim flex bison cmake python-matplotlib python-openbabel python-pip nginx libjpeg8 libjpeg62-dev unzip postgresql postgresql-devel postgresql-server postgresql-libs numpy python-devel sqlite sqlite-devel boost boost-devel scipy freetype freetype-devel openbabel python-psycopg2 gcc gcc-c++ python-pillow
 ````
 
+* Setup Django e.t.c.:
+````
+easy_install ipython Django==1.5.0 tornado
+pip install gunicorn django-jfu djutils south django_concurrent_server
+````
+
 * As root initially:
 ```
 adduser -c "CCF admin" ccfadmin
