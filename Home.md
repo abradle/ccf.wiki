@@ -89,6 +89,12 @@ cd /usr/local/CCF/src/WebApp/data/static/OOMMPPAA
 cp -r ../../../OOMMPPAA/static/OOMMPPAA/* .
 ```
 
+* Start CCF, as root:
+
+````
+bash /usr/local/CCF/run_gunicorn.bash
+````
+
 ## Install standalone under Ubuntu 14.04LTS
 
 * Set up the environment as root
