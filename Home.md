@@ -1,6 +1,96 @@
 # Welcome to the CCF wiki!
 
-## Install under Ubuntu
+CCF can be installed on Ubuntu or RedHat/CentOS platforms either as standalone or within a docker container.
+
+## Install standalone under CentOS 7
+Assuming a clean minimal web install of CentOS 7.
+* As root initially:
+''''
+adduser -c "CCF admin" ccfadmin
+mkdir /usr/local/CCF /usr/local/RDKit
+chown ccfadmin.ccfadmin /usr/local/CCF /usr/local/RDKit
+su - ccfadmin
+git clone https://nroam@bitbucket.org/abradley/ccf.git /usr/local/CCF  # Change userid to yours
+''''
+
+* Append the following in ~ccfadmin/.bashrc:
+
+''''
+export RDBASE=/usr/local/RDKit/rdkit
+export LD_LIBRARY_PATH=$RDBASE/lib:$RDBASE/Code/JavaWrappers/gmwrapper:$LD_LIBRARY_PATH
+export PYTHONPATH=$RDBASE/lib:$RDBASE:PYTHONPATH
+''''
+
+* Now install RDKit:
+
+''''
+git clone https://github.com/rdkit/rdkit.git
+cd /usr/local/CCF
+mkdir logs
+cd $RDBASE/External/INCHI-API/
+bash download-inchi.sh
+cd $RDBASE
+mkdir build
+cd build/
+cmake -D RDK_BUILD_INCHI_SUPPORT=ON ..
+make
+make install
+''''
+
+* Download other bits and pieces:
+
+''''
+cd
+wget --user=bitbucketuserid --password=**** https://bitbucket.org/abradley/ccf/downloads/extra_files.zip
+unzip extra_files.zip
+cp isotope.js /usr/local/CCF/src/WebApp/OOMMPPAA/static/OOMMPPAA/isotope.min.js
+cp run_gunicorn.bash /usr/local/CCF/run_gunicorn.bash
+cp personalsettings.py /usr/local/CCF/src/WebApp/WebApp/personalsettings.py
+''''
+
+* Setup nginx. As root:
+
+''''
+cp ~ccfadmin/extra_files/nginx.conf /etc/nginx/conf.d/CCF.conf
+systemctl enable nginx
+''''
+
+* Setup postgresql. As root:
+
+''''
+systemctl enable postgresql
+postgresql-setup initdb
+systemctl start postgresql
+su - postgres
+createdb ccf_db
+''''
+
+* Setup psql permissions:
+''''
+psql
+ALTER USER POSTGRES PASSWORD 'putyourpasswordhere';
+GRANT ALL PRIVILEGES ON DATABASE ccf_db TO postgres;
+''''
+
+* Modify the contents of /usr/local/CCF/src/WebApp/WebApp/personalsettings.py to reflect the postgres user password.
+
+* Build the contents of the database:
+
+''''
+cd /usr/local/CCF/src/WebApp
+python djangorun.py syncdb
+''''
+
+* Fix missing static objects:
+
+''''
+cd /usr/local/CCF/src/WebApp/data/static/WONKA
+cp -r ../../../WONKA/static/WONKA/* .
+cd /usr/local/CCF/src/WebApp/data/static/OOMMPPAA
+cp -r ../../../OOMMPPAA/static/OOMMPPAA/* .
+''''
+
+## Install standalone under Ubuntu 14.04LTS
 
 * Set up the environment as root
 ```
